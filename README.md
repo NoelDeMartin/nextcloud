@@ -67,6 +67,12 @@ Here's some things I usually do after the first launch:
 - Configure email settings.
 - Create a personal user (instead of using `admin`).
 - Configure TOTP authentication.
+- Block `.DAV` metadata folders (if the storage mount is also accessed via WebDAV, so Nextcloud skips them when scanning and refuses to create/upload them):
+
+```sh
+docker compose exec -u www-data nextcloud-aio-nextcloud php occ config:system:set forbidden_filenames 0 --value=".htaccess"
+docker compose exec -u www-data nextcloud-aio-nextcloud php occ config:system:set forbidden_filenames 1 --value=".DAV"
+```
 
 ## Updates
 
